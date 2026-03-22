@@ -6,9 +6,15 @@ import ProductItem from './ProductItem'
 function BestSellers() {
   const {products} = useContext(ShopContext)
   const [bestseller,setBestSeller] = useState([])
+  // useEffect(()=>{
+  //   console.log("Full Products:",products)
+  //   if(products.length>0){
+  //     console.log("First Products:",products[0])
+  //   }
+  // },[products])
  useEffect(() =>{
   if(products.length>0){
-   const bestProducts = products.filter((item) =>(item.bestseller));
+   const bestProducts = products.filter((item) =>(item.bestSeller));
    setBestSeller(bestProducts.slice(0,5))
     console.log(bestProducts)
   }

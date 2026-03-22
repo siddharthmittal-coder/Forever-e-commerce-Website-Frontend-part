@@ -8,8 +8,9 @@ function Cart() {
   const {products,currency,cartItems,decreaseQuantity,navigate} = useContext(ShopContext)
   const [carData,setCardData] = useState([])
   useEffect(() =>{
-  const tempData = [];
-  for(const items in cartItems){
+    if(products.length>0){ 
+      const tempData = [];
+      for(const items in cartItems){
     for(const item in cartItems[items]){
       if(cartItems[items][item]>0){
         tempData.push({
@@ -20,8 +21,12 @@ function Cart() {
       }
     }
   }
-  setCardData(tempData)
-  },[cartItems])
+setCardData(tempData)
+}
+  
+ 
+  
+  },[cartItems,products])
   return (
     <div className='cart'>
       <div className='cart-1'>

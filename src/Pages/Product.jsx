@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { ShopContext } from '../Context/ShopContext'
 import { assets } from '../../assets/frontend_assets/assets'
 import RelatedProducts from '../Components/RelatedProducts'
+import { speak } from '../utils/speak'
 
 function Product() {
   const {productId} = useParams()
@@ -22,6 +23,11 @@ function Product() {
   useEffect(() =>{
     fetchProductData()
   },[productId,products])
+  useEffect(() =>{
+    if(productData){
+      speak(`Your are viewing ${productData.name}`)
+    }
+  },[productData])
   return productData? (
     <div className='product-page'>
       {/* -------product data----- */}

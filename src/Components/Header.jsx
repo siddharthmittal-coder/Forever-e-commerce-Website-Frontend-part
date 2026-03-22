@@ -1,16 +1,23 @@
 import React, { useContext, useState } from 'react'
 import { assets } from '../../assets/frontend_assets/assets'
 import {Link, NavLink} from 'react-router-dom'
-import { ShopContext } from '../Context/ShopContext';
+import { ShopContext} from '../Context/ShopContext';
 
 function Header() {
   
+ const logOut = () =>{
+  navigate('/login')
+  localStorage.removeItem('token')
+  setToken('')
+  setCartItems({})
+  
+ }
   const closeNavBar = () =>{
     const navbar = document.getElementById("navbarNavAltMarkup");
     const bsCollapse = new bootstrap.Collapse(navbar,{toggle:false});
     bsCollapse.hide()
   }
-  const {setShowSearch,getCartCount,navigate} = useContext(ShopContext)
+  const {setShowSearch,getCartCount,navigate,setToken,setCartItems,token} = useContext(ShopContext)
   return (
     <div>
       <nav className="navbar navbar-expand-lg bg-body-tertiary header" >
@@ -44,14 +51,16 @@ function Header() {
         <img  onClick={() => setShowSearch(true)} src= {assets.search_icon} className="btn btn-outline-success search-1" />
         <div className=" dropdown profile">
           
-          <img onClick={() => navigate("/login")} src= {assets.profile_icon} className="nav-link dropdown-toggle nav-profile" role="button" data-bs-toggle="dropdown" 
+          <img onClick={() => token ? null :navigate('/login')} src= {assets.profile_icon} className="nav-link dropdown-toggle nav-profile" role="button" data-bs-toggle="dropdown" 
             />
-           
-          <ul className="dropdown-menu dropdown-menu-end ">
+           {/* dropdown menu */}
+          {
+            token && <ul className="dropdown-menu dropdown-menu-end ">
             <li><a className="dropdown-item" >My profile</a></li>
-            <li><a className="dropdown-item" >Orders</a></li>
-            <li><a className="dropdown-item">Logout</a></li>
+            <li><a onClick={() => navigate('/orders')} className="dropdown-item" >Orders</a></li>
+            <li><a onClick={logOut} className="dropdown-item">Logout</a></li>
           </ul>
+          }
            
         
        

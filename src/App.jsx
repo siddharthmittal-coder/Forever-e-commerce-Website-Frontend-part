@@ -12,14 +12,17 @@ import Product from './Pages/Product'
 import Header from './Components/Header'
 import Footer from './Components/Footer'
 import SearchBar from './Components/SearchBar'
+import Chatbot from './Pages/chatbot'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
+import VoiceNavigation from './Components/VoiceNavigation'
 function App() {
   return (
     <div>
       <ToastContainer/>
       <Header/>
       <SearchBar/>
+      <VoiceNavigation/>
       <Routes>
       <Route path='/' element = {<Home/>}/>
       <Route path='/collections' element = {<Collections/>}/>
@@ -30,6 +33,7 @@ function App() {
          <Route path='/order' element = {<Order/>}/>
          <Route path='/placeOrder' element = {<PlaceOrder/>}/>
         <Route path='/products/:productId' element= {<Product/>}/>
+        <Route path='/chatbot' element = {<Chatbot/>}/>
       </Routes>
       <Footer/>
     </div>
