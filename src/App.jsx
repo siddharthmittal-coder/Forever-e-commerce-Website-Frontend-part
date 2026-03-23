@@ -12,7 +12,7 @@ import Product from './Pages/Product'
 import Header from './Components/Header'
 import Footer from './Components/Footer'
 import SearchBar from './Components/SearchBar'
-import Chatbot from './Pages/chatbot'
+import Chatbot from './Pages/Chatbot'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
 import VoiceNavigation from './Components/VoiceNavigation'
